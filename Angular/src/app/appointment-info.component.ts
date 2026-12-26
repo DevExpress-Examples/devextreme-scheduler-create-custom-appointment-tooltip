@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, signal } from '@angular/core';
 
 export interface TooltipItem {
   text?: string;
@@ -11,14 +11,13 @@ export interface TooltipItem {
   selector: 'appointment-info',
   template: `
     <div class="tooltip">
-      <div class="marker" [style.background]="color"></div>
+      <div class="marker" [style.background]="color()"></div>
       <div>
         <p>{{ data.text }}</p>
         <p>{{ data.startDate }} - {{ data.endDate }}</p>
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .tooltip {
@@ -38,11 +37,11 @@ export interface TooltipItem {
 export class AppointmentInfoComponent implements OnInit {
   @Input() data!: TooltipItem;
 
-  color = '';
+  color = signal('');
 
   ngOnInit(): void {
     this.data.colorDef.then((color) => {
-      this.color = color;
+      this.color.set(color);
     });
   }
 }
