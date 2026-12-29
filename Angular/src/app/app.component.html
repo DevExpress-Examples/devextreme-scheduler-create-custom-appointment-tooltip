@@ -20,12 +20,12 @@
     [height]="600"
     (onAppointmentTooltipShowing)="onAppointmentTooltipShowing($event)"
   >
-    <dxi-resource
+    <dxi-scheduler-resource
       fieldExpr="employeeID"
       [allowMultiple]="false"
       [dataSource]="resourcesDataSource"
       label="Employee"
     >
-    </dxi-resource>
+    </dxi-scheduler-resource>
   </dx-scheduler>
 </div>
